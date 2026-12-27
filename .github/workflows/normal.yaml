@@ -5,13 +5,17 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  actions: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   checks:
-    runs-on: ${{ matrix.runs_on || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     env:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     strategy:
@@ -20,7 +24,7 @@ jobs:
       matrix:
         include:
           - name: nix-hash
-            run: just ci::run quitsh nix fix-hash
+            command: just ci::run quitsh nix fix-hash --fail-on-change
 
           - name: lint-security
             command: just ci::run quitsh exec-target "global::lint-security"
@@ -38,7 +42,6 @@ jobs:
             command: just ci::run quitsh build -c "comp-rust"
 
           - name: test-kms
-            runs-on: ubuntu-latest-8-cores
             command: just ci::run quitsh test -c "kms"
           - name: test-comp-rust
             command: just ci::run quitsh test -c "comp-rust"
