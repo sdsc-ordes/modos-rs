@@ -51,6 +51,9 @@ func (c *Client) NewCredentials(
 	if err != nil {
 		return nil, errors.AddContext(err, "Could not create scoped policy document.")
 	}
+	if len(policy.Statement) == 0 {
+		return nil, errors.New("No valid bucket permissions to create credentials for.")
+	}
 
 	policyJSON, err := json.MarshalIndent(policy, "", "  ")
 	if err != nil {

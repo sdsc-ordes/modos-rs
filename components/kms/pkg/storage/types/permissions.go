@@ -18,7 +18,7 @@ type (
 
 	BucketPermission struct {
 		// The bucket permission resource path
-		// (without '*' or '?' due to safetey)
+		// (without '*', '?', '$' or '..' due to safetey)
 		// E.g `bucket-a/bla/a/b/c
 		Path Path
 
@@ -62,8 +62,9 @@ func (p Path) Sanitize() (Path, error) {
 
 	if bucket == "" {
 		return "", errors.New("Bucket name '%v' results in an empty resource path -> Ignore.", p)
-	} else if strings.ContainsAny(bucket, "*?") {
-		return "", errors.New("Bucket name '%v' contains '?' or '*' which is not supported yet.", p)
+	} else if strings.ContainsAny(string(p), "*?$") ||
+		slices.Contains(strings.Split(string(p), "/"), "..") {
+		return "", errors.New("Path '%v' contains '*', '?', '$' or '..' which is not supported.", p)
 	}
 
 	return Path(path.Join(bucket, rest)), nil

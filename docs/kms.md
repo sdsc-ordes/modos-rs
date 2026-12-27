@@ -147,7 +147,8 @@ For each entry of the claim the KMS builds one `Allow` statement
 The path is first sanitized
 ([`pkg/storage/types/permissions.go`](/components/kms/pkg/storage/types/permissions.go)).
 A path is rejected, and its entry skipped, if the bucket name is empty or if it
-contains `*` or `?`. Wildcards in the claim are therefore not possible.
+contains `*`, `?`, `$` or a `..` segment. Wildcards in the claim are therefore
+not possible. If no entry is left, no credentials are created.
 
 Permissions are translated to S3 actions:
 
