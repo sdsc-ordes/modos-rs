@@ -4,7 +4,6 @@ package main
 import (
 	"context"
 	"os"
-	"time"
 
 	"gitlab.com/data-custodian/custodian/components/lib-common/pkg/auth"
 	cmc "gitlab.com/data-custodian/custodian/components/lib-common/pkg/config"
@@ -23,8 +22,6 @@ func loadConfigs(configDir string, dataDir string) (conf config.Config) {
 	conf, err := cmc.LoadConfigs[config.Config](configDir)
 	log.PanicEf(err, "Failed loading config files.")
 	conf.WithDataDir(dataDir)
-
-	log.Info("Config file", "config", conf)
 
 	return
 }
@@ -75,10 +72,6 @@ func run() error {
 }
 
 func createJWTVerifier(ctx context.Context, oidcCfg *config.OIDC) (*auth.JWTVerifier, error) {
-	const timeout = 30 * time.Second
-	ctx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
-
 	return auth.NewJWTVerifier(
 		ctx,
 		oidcCfg.Issuer,

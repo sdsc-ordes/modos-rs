@@ -38,18 +38,22 @@ var _ = Describe("permissions", func() {
 			assert.Equal(t, Path("bucket-a/sub"), got)
 		})
 
-		It("rejects a wildcard in the bucket (first) segment", func() {
-			for _, p := range []string{"buck*et/sub", "bu?cket", "*/sub"} {
+		It("rejects wildcards, variables and parent segments", func() {
+			for _, p := range []string{
+				"buck*et/sub", "bu?cket", "*/sub",
+				"bucket-a/su*b", "bucket-a/su?b", "bucket-a/${aws:username}",
+				"bucket-a/../bucket-b", "bucket-a/..", "../bucket-b",
+			} {
 				_, err := Path(p).Sanitize()
 				require.Error(t, err, "path %q must be rejected", p)
 				assert.Contains(t, err.Error(), "not supported")
 			}
 		})
 
-		It("allows a wildcard beyond the first segment (only the bucket is guarded)", func() {
-			got, err := Path("bucket-a/su*b").Sanitize()
+		It("keeps dots inside a segment", func() {
+			got, err := Path("bucket-a/v1..v2").Sanitize()
 			require.NoError(t, err)
-			assert.Equal(t, Path("bucket-a/su*b"), got)
+			assert.Equal(t, Path("bucket-a/v1..v2"), got)
 		})
 	})
 
