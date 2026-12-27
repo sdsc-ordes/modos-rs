@@ -1803,11 +1803,11 @@
     },
     "nixpkgs_13": {
       "locked": {
-        "lastModified": 1767379071,
-        "narHash": "sha256-EgE0pxsrW9jp9YFMkHL9JMXxcqi/OoumPJYwf+Okucw=",
+        "lastModified": 1790822859,
+        "narHash": "sha256-69xHQhAeMAD2wDXO7T2pcOZIF9Sga2W+JkmY2a11Ops=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "fb7944c166a3b630f177938e478f0378e64ce108",
+        "rev": "c59305bab2065cfecc4944690d9eedbb56f3a9fa",
         "type": "github"
       },
       "original": {
@@ -2255,17 +2255,17 @@
         "nixpkgs": "nixpkgs_13"
       },
       "locked": {
-        "lastModified": 1784250516,
-        "narHash": "sha256-cf2DfGyHKwwnfb6I836u6delfuwtubIcj4WPO/VPG74=",
+        "lastModified": 1797664046,
+        "narHash": "sha256-tQZYXvBvu8EDJkTdHkfPxhG9k/vW/+Z2N7ESPVDso9A=",
         "owner": "rustfs",
         "repo": "rustfs-flake",
-        "rev": "f5222f68c19bed705c619412827c4c0d3a33dcd6",
+        "rev": "066c825449bda7229485befa029104717acf2a6c",
         "type": "github"
       },
       "original": {
         "owner": "rustfs",
         "repo": "rustfs-flake",
-        "rev": "f5222f68c19bed705c619412827c4c0d3a33dcd6",
+        "rev": "066c825449bda7229485befa029104717acf2a6c",
         "type": "github"
       }
     },
